@@ -1,11 +1,9 @@
 package br.com.criptodash.service;
 
-import br.com.criptodash.dto.CoinDTO;
-import org.springframework.core.ParameterizedTypeReference;
+import tools.jackson.databind.JsonNode;
 import org.springframework.stereotype.Service;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
-
-import java.util.List;
 
 @Service
 public class CoinGeckoService {
@@ -16,19 +14,14 @@ public class CoinGeckoService {
         this.restClient = coinGeckoRestClient;
     }
 
-    public List<CoinDTO> getCoins(String currency) {
-
+    /** Encaminha uma consulta permitida para a API da CoinGecko. */
+    public JsonNode get(String endpoint, MultiValueMap<String, String> params) {
         return restClient.get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/coins/markets")
-                        .queryParam("vs_currency", currency)
-                        .queryParam("order", "market_cap_desc")
-                        .queryParam("per_page", 100)
-                        .queryParam("page", 1)
-                        .queryParam("sparkline", false)
-                        .queryParam("price_change_percentage", "24h")
+                        .path(endpoint)
+                        .queryParams(params)
                         .build())
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<CoinDTO>>() {});
+                .body(JsonNode.class);
     }
 }
