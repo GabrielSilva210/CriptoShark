@@ -99,7 +99,18 @@ public class AuthController {
                 .body(Map.of("message", "Não autenticado."));
         }
 
-        return ResponseEntity.ok(Map.of("email", email));
+        return authService.findByEmail(email)
+            .<ResponseEntity<?>>map(user -> ResponseEntity.ok(
+                Map.of(
+                    "name", user.getName(),
+                    "email", user.getEmail()
+                )
+            ))
+            .orElseGet(() -> {
+                session.invalidate();
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Usuário não encontrado."));
+            });
     }
 
     // Logout

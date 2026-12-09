@@ -8,6 +8,8 @@ import br.com.criptodash.entity.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class AuthService {
 
@@ -57,5 +59,12 @@ public class AuthService {
                     user.getPassword()
                 )
         ).orElse(false);
+    }
+
+    public Optional<User> findByEmail(String email) {
+
+        return userRepository.findByEmail(
+                email.trim().toLowerCase()
+        );
     }
 }
