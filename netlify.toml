@@ -1,0 +1,4 @@
+[build]
+  base = "CriptoDash"
+  command = "npm run build"
+  publish = "dist"
