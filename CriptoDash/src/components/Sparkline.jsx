@@ -1,6 +1,5 @@
 import { useId } from 'react'
 
-// Mini-gráfico de linha com área em degradê (estilo dos cards da Home).
 function Sparkline({ data, color = '#10b981', className = 'h-12 w-28' }) {
     const gradientId = useId().replace(/:/g, '')
 
@@ -12,7 +11,7 @@ function Sparkline({ data, color = '#10b981', className = 'h-12 w-28' }) {
 
     const W = 100
     const H = 40
-    const PAD = 3 // folga pra linha não ser cortada no topo/base
+    const PAD = 3 
 
     const points = data.map((value, i) => {
         const x = (i / (data.length - 1)) * W

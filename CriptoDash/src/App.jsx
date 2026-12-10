@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
@@ -10,6 +10,7 @@ import CoinDetail from './pages/CoinDetail'
 import Login from './pages/Login'
 
 import { useCryptoSearch } from './hooks/useCryptoSearch'
+import Login from './pages/Login'
 import { getCurrentUser, logout } from './services/auth'
 
 export default function App() {
@@ -27,75 +28,6 @@ export default function App() {
   const [view, setView] = useState('dashboard')
   const [selectedCoinId, setSelectedCoinId] = useState(null)
 
-  // Verifica se o usuário já possui uma sessão ativa
-  useEffect(() => {
-    async function checkSession() {
-      try {
-        const currentUser = await getCurrentUser()
-        setUser(currentUser)
-      } catch (error) {
-        console.error('Erro ao verificar sessão:', error)
-      } finally {
-        setCheckingSession(false)
-      }
-    }
-
-    checkSession()
-  }, [])
-
-  // Navegação entre as páginas
-  function handleNavigate(destination) {
-    setSelectedCoinId(null)
-    setView(destination)
-  }
-
-  // Volta para o dashboard
-  function handleGoHome() {
-    setSelectedCoinId(null)
-    setView('dashboard')
-  }
-
-  // Abre os detalhes de uma criptomoeda
-  function handleSelectCoin(coinId) {
-    setSelectedCoinId(coinId)
-  }
-
-  // Pesquisa de criptomoedas
-  function handleSearch(query) {
-    search(query)
-    setView('dashboard')
-    setSelectedCoinId(null)
-  }
-
-  // Encerra a sessão
-  async function handleLogout() {
-    try {
-      await logout()
-      setUser(null)
-      setSelectedCoinId(null)
-      setView('dashboard')
-    } catch (error) {
-      console.error('Erro ao fazer logout:', error)
-      alert(error.message)
-    }
-  }
-
-  // Enquanto verifica a sessão
-  if (checkingSession) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0f1c2e]">
-        <p className="text-slate-400">
-          Verificando sessão...
-        </p>
-      </div>
-    )
-  }
-
-  // Usuário não autenticado
-  if (!user) {
-    return <Login onLogin={setUser} />
-  }
-
   return (
     <div className="flex h-screen bg-[#0f1c2e]">
 
@@ -111,13 +43,7 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-
-        <Header
-          onSearch={handleSearch}
-          disabled={loading}
-          user={user}
-          onLogout={handleLogout}
-        />
+        <Header onSearch={search} disabled={loading} />
 
         <main className="flex-1 overflow-y-auto">
 

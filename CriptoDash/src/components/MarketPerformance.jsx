@@ -17,8 +17,6 @@ function formatTick(date, range) {
     : date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
 }
 
-// trend: valores de market cap (1 por hora, mais antigo -> mais recente)
-// currentValue: market cap global atual em BRL (usado pra calibrar a série)
 function MarketPerformance({ trend, currentValue, loading }) {
   const [range, setRange] = useState('24h')
   const [hover, setHover] = useState(null)
@@ -30,7 +28,6 @@ function MarketPerformance({ trend, currentValue, loading }) {
   const data = useMemo(() => {
     if (!trend) return null
     const slice = trend.slice(-config.points)
-    // A soma das 100 maiores é ~90% do mercado: reescala pro total global
     const last = slice[slice.length - 1]
     const factor = currentValue && last ? currentValue / last : 1
     return slice.map((v) => v * factor)
