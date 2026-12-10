@@ -46,7 +46,7 @@ function MarketPerformance({ trend, currentValue, loading }) {
   const last = data[data.length - 1]
   const change = ((last - first) / first) * 100
   const positive = change >= 0
-  const color = positive ? '#10b981' : '#ef4444'
+  const color = positive ? '#3b82f6' : '#ef4444'
 
   let min = Math.min(...data)
   let max = Math.max(...data)
@@ -83,7 +83,7 @@ function MarketPerformance({ trend, currentValue, loading }) {
     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-          <TrendingUpIcon className="h-5 w-5 text-emerald-400" />
+          <TrendingUpIcon className="h-5 w-5 text-blue-400" />
           Desempenho do Mercado
         </h3>
 
@@ -98,7 +98,7 @@ function MarketPerformance({ trend, currentValue, loading }) {
               }}
               className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 r.id === range
-                  ? 'bg-emerald-500 text-white'
+                  ? 'bg-blue-500 text-white'
                   : 'bg-white/5 text-slate-300 hover:bg-white/10'
               }`}
             >

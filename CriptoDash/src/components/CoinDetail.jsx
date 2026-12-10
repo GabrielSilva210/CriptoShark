@@ -56,7 +56,7 @@ function Pill({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${active
-          ? 'bg-orange-500 text-white'
+          ? 'bg-blue-500 text-white'
           : 'text-slate-300 hover:bg-white/10'
         }`}
     >
@@ -79,7 +79,7 @@ function NewsCard({ coinName }) {
 
   return (
     <Card>
-      <h3 className="mb-3 font-semibold text-orange-400">
+      <h3 className="mb-3 font-semibold text-blue-400">
         Notícias de {coinName}
       </h3>
 
@@ -100,7 +100,7 @@ function NewsCard({ coinName }) {
               rel="noreferrer"
               className="group block"
             >
-              <p className="line-clamp-2 text-sm leading-snug text-slate-200 group-hover:text-orange-400">
+              <p className="line-clamp-2 text-sm leading-snug text-slate-200 group-hover:text-blue-400">
                 {n.title}
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -129,13 +129,13 @@ function AboutModal({ coin, description, onClose }) {
       onClick={onClose}
     >
       <div
-        className="max-h-[80vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0f1c2e] p-6"
+        className="max-h-[80vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-(--app-bg) p-6"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h3 className="text-lg font-semibold text-orange-400">
+          <h3 className="text-lg font-semibold text-blue-400">
             Sobre {coin.name}
           </h3>
           <button
@@ -157,7 +157,7 @@ function AboutModal({ coin, description, onClose }) {
             href={coin.links.homepage[0]}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-block rounded-lg border border-orange-500 px-4 py-1.5 text-sm text-orange-400 hover:bg-orange-500/10"
+            className="mt-5 inline-block rounded-lg border border-blue-500 px-4 py-1.5 text-sm text-blue-400 hover:bg-blue-500/10"
           >
             Site oficial →
           </a>
@@ -238,7 +238,7 @@ function CoinDetail({ coinId, onBack }) {
     : ''
 
   return (
-    <div className="min-h-screen bg-[#0f1c2e] text-white">
+    <div className="min-h-screen bg-(--app-bg) text-white">
       <main className="mx-auto max-w-6xl px-6 py-6">
         <button
           type="button"
@@ -266,7 +266,7 @@ function CoinDetail({ coinId, onBack }) {
                   <p className="mt-1 flex items-center gap-2 text-slate-400">
                     <span className="uppercase">{coin.symbol}</span>
                     {coin.market_cap_rank && (
-                      <span className="rounded-md bg-orange-500/20 px-2 py-0.5 text-xs font-semibold text-orange-400">
+                      <span className="rounded-md bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-400">
                         #{coin.market_cap_rank}
                       </span>
                     )}
@@ -315,7 +315,7 @@ function CoinDetail({ coinId, onBack }) {
               <button
                 type="button"
                 onClick={() => setShowAbout(true)}
-                className="rounded-2xl border border-orange-500 px-5 text-sm font-medium text-orange-400 transition-colors hover:bg-orange-500/10"
+                className="rounded-2xl border border-blue-500 px-5 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-500/10"
               >
                 Saiba mais
               </button>
@@ -428,4 +428,4 @@ function CoinDetail({ coinId, onBack }) {
   )
 }
 
-export default CoinDetail
+export default CoinDetail

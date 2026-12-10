@@ -50,4 +50,4 @@ export function useCoinNews(name) {
   }, [name])
 
   return { items, loading, error }
-}
+}

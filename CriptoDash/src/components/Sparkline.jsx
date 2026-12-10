@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-function Sparkline({ data, color = '#10b981', className = 'h-12 w-28' }) {
+function Sparkline({ data, color = '#3b82f6', className = 'h-12 w-28' }) {
     const gradientId = useId().replace(/:/g, '')
 
     if (!data || data.length < 2) return null
@@ -49,4 +49,4 @@ function Sparkline({ data, color = '#10b981', className = 'h-12 w-28' }) {
     )
 }
 
-export default Sparkline
+export default Sparkline

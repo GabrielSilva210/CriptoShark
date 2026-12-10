@@ -52,7 +52,7 @@ function MarketOverview({ onSelectCoin }) {
           change={data?.market_cap_change_percentage_24h_usd}
           icon={<TrendingUpIcon className="h-11 w-11" />}
           sparkline={marketCapTrend}
-          color="#10b981"
+          color="#3b82f6"
           loading={loading}
         />
 
@@ -108,7 +108,7 @@ function MarketOverview({ onSelectCoin }) {
             onSelect={onSelectCoin}
           />
 
-          <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/15 to-transparent p-6">
+          <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/15 to-transparent p-6">
             <p className="text-lg font-bold text-white">CriptoShark</p>
             <p className="mt-1 text-sm text-slate-300">
               Sua central de informações sobre criptomoedas.
@@ -120,7 +120,7 @@ function MarketOverview({ onSelectCoin }) {
                   .getElementById('principais-criptomoedas')
                   ?.scrollIntoView({ behavior: 'smooth' })
               }
-              className="mt-4 cursor-pointer rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-400"
+              className="mt-4 cursor-pointer rounded-lg bg-blue-500 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-400"
             >
               Explorar o mercado →
             </button>
@@ -131,4 +131,4 @@ function MarketOverview({ onSelectCoin }) {
   )
 }
 
-export default MarketOverview
+export default MarketOverview

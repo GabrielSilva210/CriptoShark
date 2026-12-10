@@ -24,4 +24,4 @@ export function useCryptoSearch() {
   }
 
   return { coins, loading, error, searched, search }
-}
+}

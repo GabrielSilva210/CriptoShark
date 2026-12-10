@@ -64,7 +64,7 @@ export default function Favorites({ onSelectCoin }) {
           return (
             <div
               key={coin.id}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#111c2e] p-4 transition hover:border-emerald-400/50 hover:bg-white/5"
+              className="flex items-center gap-4 rounded-xl border border-white/10 bg-(--app-card) p-4 transition hover:border-blue-400/50 hover:bg-white/5"
             >
               <button
                 type="button"

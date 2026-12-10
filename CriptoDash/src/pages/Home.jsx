@@ -4,7 +4,7 @@ import MarketOverview from '../components/MarketOverview'
 
 function Home({ coins, loading, error, searched, onSelectCoin }) {
   return (
-    <div className="min-h-full bg-[#0f1c2e] text-white">
+    <div className="min-h-full bg-(--app-bg) text-white">
       <Hero />
       <div className="mx-auto max-w-5xl px-6 py-8">
         <section>
@@ -39,4 +39,4 @@ function Home({ coins, loading, error, searched, onSelectCoin }) {
   )
 }
 
-export default Home
+export default Home

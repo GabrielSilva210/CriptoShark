@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { login, register, getCurrentUser } from '../services/auth'
+import { SharkFinIcon } from '../components/icons'
 
 /* ---------- Ícones ---------- */
 const iconProps = {
@@ -45,12 +46,12 @@ const ScaleIcon = () => (
 function Field({ icon, trailing, ...inputProps }) {
   return (
     <label className="group relative block">
-      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-emerald-400">
+      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 transition-colors group-focus-within:text-blue-400">
         {icon}
       </span>
       <input
         {...inputProps}
-        className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-12 text-[15px] text-white placeholder-slate-500 outline-none transition-all focus:border-emerald-400/70 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(16,185,129,0.12)]"
+        className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-3.5 pl-12 pr-12 text-[15px] text-white placeholder-slate-500 outline-none transition-all focus:border-blue-400/70 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(59,130,246,0.14)]"
       />
       {trailing && (
         <span className="absolute right-3 top-1/2 -translate-y-1/2">{trailing}</span>
@@ -65,6 +66,94 @@ const features = [
   { icon: <ScaleIcon />, title: 'Compare criptomoedas', text: 'Gráficos e indicadores lado a lado, num só lugar.' },
   { icon: <ShieldIcon />, title: 'Acesso seguro', text: 'Senha criptografada e sessão protegida.' },
 ]
+
+
+/* ---------- Mar animado com barbatana ---------- */
+// onda senoidal periódica (período 400) cobrindo 1600 de largura,
+// assim a camada pode deslizar 50% e emendar sem corte
+function wave(y, a) {
+  let d = `M0 ${y} Q100 ${y - a} 200 ${y}`
+  for (let x = 400; x <= 1600; x += 200) d += ` T${x} ${y}`
+  return d
+}
+
+const SEA_H = 240
+const LAYERS = [
+  { y: 90, a: 16, speed: 'sea-slow', fill: 'rgba(59,130,246,0.05)', stroke: 0.3 },
+  { y: 130, a: 18, speed: 'sea-mid', fill: 'url(#sea-mid)', stroke: 0.9, glow: true },
+  { y: 180, a: 14, speed: 'sea-fast', fill: 'url(#sea-front)', stroke: 0.45 },
+]
+
+function WaveLayer({ y, a, speed, fill, stroke, glow }) {
+  const top = wave(y, a)
+  return (
+    <svg
+      className={`sea-layer ${speed}`}
+      viewBox={`0 0 1600 ${SEA_H}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={`${top} V${SEA_H} H0 Z`} fill={fill} />
+      <path
+        d={top}
+        fill="none"
+        stroke="#60a5fa"
+        strokeOpacity={stroke}
+        strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
+        filter={glow ? 'url(#sea-glow)' : undefined}
+      />
+    </svg>
+  )
+}
+
+function Sea() {
+  const [back, mid, front] = LAYERS
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: SEA_H }} aria-hidden="true">
+      <svg width="0" height="0" className="absolute">
+        <defs>
+          <linearGradient id="sea-mid" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#0b1a33" />
+            <stop offset="1" stopColor="#060b15" />
+          </linearGradient>
+          <linearGradient id="sea-front" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#081226" />
+            <stop offset="1" stopColor="#060b15" />
+          </linearGradient>
+          <filter id="sea-glow" x="-10%" y="-50%" width="120%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      </svg>
+
+      <WaveLayer {...back} />
+
+      {/* barbatana: nada da esquerda para a direita, balançando; a base fica escondida pela onda da frente */}
+      <div className="sea-fin-track" style={{ bottom: SEA_H - mid.y - 12 }}>
+        <div className="sea-fin-bob">
+          <svg width="84" height="92" viewBox="-2 -2 66 74" overflow="visible">
+            <path
+              d="M0 70 C14 60 21 38 18 0 C34 22 50 46 62 70 Z"
+              fill="#0b1830"
+              stroke="#60a5fa"
+              strokeWidth="2"
+              strokeLinejoin="round"
+              filter="url(#sea-glow)"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <WaveLayer {...mid} />
+      <WaveLayer {...front} />
+    </div>
+  )
+}
 
 function BrandPanel() {
   return (
@@ -81,47 +170,13 @@ function BrandPanel() {
         }}
       />
 
-      {/* linha de gráfico decorativa */}
-      <svg
-        className="absolute bottom-0 left-0 w-full opacity-70"
-        viewBox="0 0 800 320"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="auth-line" x1="0" x2="1">
-            <stop offset="0" stopColor="#10b981" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#34d399" />
-            <stop offset="1" stopColor="#10b981" stopOpacity="0.2" />
-          </linearGradient>
-          <linearGradient id="auth-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#10b981" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#10b981" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 250 C60 240 90 200 150 210 S240 270 300 230 S380 130 450 150 S540 220 600 120 S720 60 800 40 V320 H0 Z"
-          fill="url(#auth-fill)"
-        />
-        <path
-          className="auth-draw"
-          d="M0 250 C60 240 90 200 150 210 S240 270 300 230 S380 130 450 150 S540 220 600 120 S720 60 800 40"
-          fill="none"
-          stroke="url(#auth-line)"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
+      <Sea />
 
       {/* logo */}
       <div className="relative flex items-center gap-3">
-        <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="16" width="4" height="12" rx="2" fill="#10b981" />
-          <rect x="14" y="8" width="4" height="20" rx="2" fill="#10b981" />
-          <rect x="25" y="3" width="4" height="25" rx="2" fill="#34d399" />
-        </svg>
+        <SharkFinIcon className="h-9 w-9 text-blue-500" />
         <span className="text-2xl font-bold tracking-tight text-white">
-          Cripto<span className="text-emerald-400">Dash</span>
+          Cripto<span className="text-blue-400">Shark</span>
         </span>
       </div>
 
@@ -130,7 +185,7 @@ function BrandPanel() {
         <h2 className="auth-rise text-5xl font-extrabold leading-[1.08] tracking-tight text-white xl:text-6xl">
           O mercado cripto,
           <br />
-          <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-300 via-blue-400 to-sky-300 bg-clip-text text-transparent">
             com clareza.
           </span>
         </h2>
@@ -145,7 +200,7 @@ function BrandPanel() {
               className="auth-rise flex items-start gap-4"
               style={{ animationDelay: `${0.2 + i * 0.1}s` }}
             >
-              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-400">
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-400/10 text-blue-400">
                 {f.icon}
               </span>
               <div>
@@ -157,7 +212,7 @@ function BrandPanel() {
         </ul>
       </div>
 
-      <p className="relative text-xs text-slate-600">© 2026 CriptoDash</p>
+      <p className="relative text-xs text-slate-600">© 2026 CriptoShark</p>
     </div>
   )
 }
@@ -219,26 +274,22 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div className="relative flex min-h-screen overflow-hidden bg-[#070d16]">
+    <div className="relative flex min-h-screen overflow-hidden bg-[#060b15]">
       {/* brilhos de fundo */}
-      <div className="auth-orb pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-emerald-500/20 blur-[130px]" />
-      <div className="auth-orb-slow pointer-events-none absolute -bottom-52 right-[-120px] h-[520px] w-[520px] rounded-full bg-teal-400/15 blur-[130px]" />
+      <div className="auth-orb pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-blue-600/20 blur-[130px]" />
+      <div className="auth-orb-slow pointer-events-none absolute -bottom-52 right-[-120px] h-[520px] w-[520px] rounded-full bg-sky-500/10 blur-[130px]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(15,28,46,0.9),transparent_60%)]" />
 
       <BrandPanel />
 
       {/* painel do formulário */}
-      <div className="relative flex w-full items-center justify-center px-5 py-10 lg:w-[540px] lg:flex-shrink-0 lg:border-l lg:border-white/5 lg:bg-[#0b1623]/60 lg:backdrop-blur-xl">
+      <div className="relative flex w-full items-center justify-center px-5 py-10 lg:w-[540px] lg:flex-shrink-0 lg:border-l lg:border-white/5 lg:bg-[#080e1a]/60 lg:backdrop-blur-xl">
         <div className="auth-rise w-full max-w-[420px]">
           {/* logo no mobile */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="3" y="16" width="4" height="12" rx="2" fill="#10b981" />
-              <rect x="14" y="8" width="4" height="20" rx="2" fill="#10b981" />
-              <rect x="25" y="3" width="4" height="25" rx="2" fill="#34d399" />
-            </svg>
+            <SharkFinIcon className="h-8 w-8 text-blue-500" />
             <span className="text-xl font-bold text-white">
-              Cripto<span className="text-emerald-400">Dash</span>
+              Cripto<span className="text-blue-400">Shark</span>
             </span>
           </div>
 
@@ -325,11 +376,11 @@ export default function Login({ onLogin }) {
             <button
               type="submit"
               disabled={loading}
-              className="relative mt-2 cursor-pointer overflow-hidden rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-4 py-3.5 text-[15px] font-semibold text-[#04120d] shadow-[0_8px_30px_-8px_rgba(16,185,129,0.7)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_36px_-8px_rgba(16,185,129,0.9)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+              className="relative mt-2 cursor-pointer overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_30px_-8px_rgba(59,130,246,0.7)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_36px_-8px_rgba(59,130,246,0.9)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#04120d]/30 border-t-[#04120d]" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                   Aguarde...
                 </span>
               ) : isRegister ? (
@@ -345,7 +396,7 @@ export default function Login({ onLogin }) {
             <button
               type="button"
               onClick={switchMode}
-              className="cursor-pointer font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+              className="cursor-pointer font-semibold text-blue-400 transition-colors hover:text-blue-300"
             >
               {isRegister ? 'Entrar' : 'Cadastre-se'}
             </button>

@@ -18,7 +18,7 @@ export default function Coins({ onSelectCoin }) {
               key={coin.id}
               type="button"
               onClick={() => onSelectCoin(coin.id)}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#111c2e] p-4 text-left transition hover:border-emerald-400/50 hover:bg-white/5"
+              className="flex items-center gap-4 rounded-xl border border-white/10 bg-(--app-card) p-4 text-left transition hover:border-blue-400/50 hover:bg-white/5"
             >
               <img src={coin.image} alt={coin.name} className="h-10 w-10" />
               <div className="flex-1">
@@ -39,4 +39,4 @@ export default function Coins({ onSelectCoin }) {
       </div>
     </div>
   )
-}
+}

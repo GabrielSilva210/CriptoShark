@@ -24,4 +24,4 @@ export function useCoinsMarkets(coins) {
     }, [key])
 
     return markets
-}
+}

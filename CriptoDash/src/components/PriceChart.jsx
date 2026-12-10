@@ -123,8 +123,8 @@ function PriceChart({ data, metric, days }) {
         <>
           <defs>
             <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#f97316" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
+              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
@@ -136,7 +136,7 @@ function PriceChart({ data, metric, days }) {
           <polyline
             points={data.map((d, i) => `${x(i)},${y(d[1])}`).join(' ')}
             fill="none"
-            stroke="#f97316"
+            stroke="#3b82f6"
             strokeWidth="2"
           />
         </>

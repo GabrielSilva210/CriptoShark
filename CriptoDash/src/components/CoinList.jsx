@@ -6,7 +6,7 @@ function CoinList({ coins, onSelect }) {
           <button
             type="button"
             onClick={() => onSelect(coin.id)}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-colors hover:border-emerald-500"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-colors hover:border-blue-500"
           >
             <img src={coin.thumb} alt="" className="h-8 w-8 rounded-full" />
 
@@ -27,4 +27,4 @@ function CoinList({ coins, onSelect }) {
   )
 }
 
-export default CoinList
+export default CoinList

@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
+/* ---------- Tema ---------- */
+:root {
+  --app-bg: #0a1120;
+  --app-bg-2: #0c1729;
+  --app-panel: #080e1a;
+  --app-card: #0e1828;
+}
+
+/* Modo claro: inverte a escala neutra. "white" vira o tom de texto escuro,
+   então text-white, bordas white/10 e fundos white/5 se ajustam sozinhos. */
+.theme-light {
+  color-scheme: light;
+  --app-bg: #f3f6fb;
+  --app-bg-2: #e8eef8;
+  --app-panel: #ffffff;
+  --app-card: #ffffff;
+
+  --color-white: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #55657d;
+  --color-slate-500: #7b8aa0;
+  --color-slate-600: #cbd5e1;
+
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #2563eb;
+  --color-emerald-400: #059669;
+  --color-emerald-300: #047857;
+  --color-red-400: #dc2626;
+  --color-amber-400: #f59e0b;
+}
+
+/* cards brancos sobre o fundo claro */
+.theme-light .bg-white\/\[0\.03\],
+.theme-light .bg-white\/\[0\.04\] {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+/* texto de botões cheios continua branco */
+.theme-light .bg-blue-500.text-white { color: #ffffff; }
+
+/* hero no claro: traço mais escuro e sem brilho, que no branco fica borrado */
+.theme-light .hero-art [filter] { filter: none; }
+.theme-light .hero-art [stroke="#3b82f6"] { stroke: #2563eb; }
+
+/* grade e rótulos dos gráficos */
+.theme-light svg [stroke="#ffffff"] { stroke: #0f172a; }
+.theme-light svg [fill="#94a3b8"] { fill: #64748b; }
+
 /* ---------- Animações da tela de login ---------- */
 @keyframes auth-float {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -11,20 +61,27 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes auth-draw {
-  from { stroke-dashoffset: 1200; }
-  to { stroke-dashoffset: 0; }
-}
-
 .auth-orb { animation: auth-float 14s ease-in-out infinite; }
 .auth-orb-slow { animation: auth-float 20s ease-in-out infinite reverse; }
 .auth-rise { animation: auth-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.auth-draw {
-  stroke-dasharray: 1200;
-  animation: auth-draw 2.6s ease-out 0.3s both;
+
+/* ---------- Mar e barbatana do login ---------- */
+@keyframes sea-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fin-swim { from { left: -90px; } to { left: 100%; } }
+@keyframes fin-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(7px) rotate(3deg); }
 }
 
+.sea-layer { position: absolute; inset: 0; width: 200%; height: 100%; animation: sea-drift linear infinite; }
+.sea-slow { animation-duration: 22s; }
+.sea-mid  { animation-duration: 14s; }
+.sea-fast { animation-duration: 9s; }
+.sea-fin-track { position: absolute; left: -90px; animation: fin-swim 26s linear 0.6s infinite; }
+.sea-fin-bob { animation: fin-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+
 @media (prefers-reduced-motion: reduce) {
-  .auth-orb, .auth-orb-slow, .auth-rise, .auth-draw { animation: none; }
-  .auth-draw { stroke-dashoffset: 0; }
+  .auth-orb, .auth-orb-slow, .auth-rise,
+  .sea-layer, .sea-fin-track, .sea-fin-bob { animation: none; }
+  .sea-fin-track { left: 62%; }
 }

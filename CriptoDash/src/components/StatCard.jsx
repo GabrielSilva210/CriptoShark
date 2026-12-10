@@ -7,7 +7,7 @@ function StatCard({ label, value, change, icon, sparkline, color, loading }) {
 
   return (
     <div className="flex min-w-0 items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-6">
-      <div className="flex-shrink-0 text-emerald-500">{icon}</div>
+      <div className="flex-shrink-0 text-blue-400">{icon}</div>
 
       <div className="min-w-0 flex-1">
         <p className="text-base text-slate-400">{label}</p>
@@ -43,4 +43,4 @@ function StatCard({ label, value, change, icon, sparkline, color, loading }) {
   )
 }
 
-export default StatCard
+export default StatCard

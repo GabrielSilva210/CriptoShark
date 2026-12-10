@@ -32,13 +32,13 @@ function TopCoinsTable({ coins, loading, onSelect }) {
     <div id="principais-criptomoedas" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-          <ListIcon className="h-5 w-5 text-emerald-400" />
+          <ListIcon className="h-5 w-5 text-blue-400" />
           Principais Criptomoedas
         </h3>
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          className="cursor-pointer text-sm font-medium text-emerald-400 hover:text-emerald-300"
+          className="cursor-pointer text-sm font-medium text-blue-400 hover:text-blue-300"
         >
           {showAll ? 'Ver menos' : 'Ver todas →'}
         </button>

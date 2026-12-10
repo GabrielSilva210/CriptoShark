@@ -19,7 +19,7 @@ function SearchBar({
 
   return (
     <form role="search" onSubmit={handleSubmit}>
-      <div className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-4 py-3 transition-colors focus-within:border-emerald-500">
+      <div className="flex w-full items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 transition-colors focus-within:border-blue-500">
         <span className="text-slate-400">
           <SearchIcon />
         </span>
@@ -39,4 +39,4 @@ function SearchBar({
   )
 }
 
-export default SearchBar
+export default SearchBar

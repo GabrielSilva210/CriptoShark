@@ -26,4 +26,4 @@ export function useGlobalData() {
   }, [])
 
   return { data, loading, error }
-}
+}

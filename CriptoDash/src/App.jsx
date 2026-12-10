@@ -25,6 +25,24 @@ export default function App() {
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
 
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('criptoshark-theme') === 'light' ? 'light' : 'dark'
+    } catch {
+      return 'dark'
+    }
+  })
+
+  function handleToggleTheme() {
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    try {
+      localStorage.setItem('criptoshark-theme', next)
+    } catch {
+      // sem armazenamento: o tema vale só nesta sessão
+    }
+  }
+
   const [view, setView] = useState('dashboard')
   const [selectedCoinId, setSelectedCoinId] = useState(null)
 
@@ -86,7 +104,7 @@ export default function App() {
 
   if (checkingSession) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#0f1c2e] text-slate-300">
+      <div className="flex h-screen items-center justify-center bg-(--app-bg) text-slate-300">
         Verificando sessão...
       </div>
     )
@@ -103,7 +121,7 @@ export default function App() {
 
   return (
     <FavoritesProvider key={user.email}>
-    <div className="flex h-screen bg-[#0f1c2e]">
+    <div className={`flex h-screen bg-(--app-bg) ${theme === 'light' ? 'theme-light' : ''}`}>
       <Sidebar
         coins={coins}
         selectedCoinId={selectedCoinId}
@@ -123,6 +141,8 @@ export default function App() {
           disabled={loading}
           user={user}
           onLogout={handleLogout}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
         />
 
         <main className="flex-1 overflow-y-auto">
@@ -166,4 +186,4 @@ export default function App() {
     </div>
     </FavoritesProvider>
   )
-}
+}

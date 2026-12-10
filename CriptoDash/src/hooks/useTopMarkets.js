@@ -26,4 +26,4 @@ export function useTopMarkets() {
     }, [])
 
     return { coins, loading, error }
-}
+}

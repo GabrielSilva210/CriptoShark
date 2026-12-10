@@ -91,6 +91,26 @@ export const InfoIcon = (props) => (
   </Icon>
 );
 
+export const SunIcon = (props) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Icon>
+);
+
+export const MoonIcon = (props) => (
+  <Icon {...props}>
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+  </Icon>
+);
+
+export const SharkFinIcon = (props) => (
+  <Icon {...props}>
+    <path d="M4 17.5c4.5-.6 8-4.4 9.8-13.5 1 5.6 3.4 10.1 6.7 13.3" />
+    <path d="M2.5 20.5c1.6-1 3.2-1 4.8 0s3.2 1 4.8 0 3.2-1 4.8 0 2.6 1 4.6 0" />
+  </Icon>
+);
+
 export const BarChartIcon = (props) => (
   <Icon {...props}>
     <line x1="12" y1="20" x2="12" y2="10" />
