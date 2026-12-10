@@ -1,16 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ListIcon, StarIcon } from './icons'
 import { formatBrl, formatCompactCurrency, formatPercent } from '../utils/format'
-
-const STORAGE_KEY = 'criptodash:favorites'
-
-function loadFavorites() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []
-  } catch {
-    return []
-  }
-}
+import { useFavorites } from '../hooks/useFavorites'
 
 // 7d: usa o campo da API; se não vier, calcula pelo sparkline
 function change7d(coin) {
@@ -33,21 +24,7 @@ function Change({ value }) {
 
 function TopCoinsTable({ coins, loading, onSelect }) {
   const [showAll, setShowAll] = useState(false)
-  const [favorites, setFavorites] = useState(loadFavorites)
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites))
-    } catch {
-      /* sem localStorage: favoritos só valem nesta sessão */
-    }
-  }, [favorites])
-
-  function toggleFavorite(id) {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
-    )
-  }
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   const rows = coins.slice(0, showAll ? 20 : 5)
 
@@ -93,7 +70,7 @@ function TopCoinsTable({ coins, loading, onSelect }) {
 
             {!loading &&
               rows.map((coin) => {
-                const isFav = favorites.includes(coin.id)
+                const isFav = isFavorite(coin.id)
                 return (
                   <tr
                     key={coin.id}

@@ -7,6 +7,8 @@ import Home from './pages/Home'
 import Coins from './pages/Coins'
 import CoinDetail from './pages/CoinDetail'
 import Login from './pages/Login'
+import Favorites from './pages/Favorites'
+import { FavoritesProvider } from './context/FavoritesProvider'
 
 import { useCryptoSearch } from './hooks/useCryptoSearch'
 import { getCurrentUser, logout } from './services/auth'
@@ -100,6 +102,7 @@ export default function App() {
   }
 
   return (
+    <FavoritesProvider key={user.email}>
     <div className="flex h-screen bg-[#0f1c2e]">
       <Sidebar
         coins={coins}
@@ -137,18 +140,19 @@ export default function App() {
             <Coins onSelectCoin={handleSelectCoin} />
           )}
 
-          {selectedCoinId === null &&
-            (view === 'favoritos' || view === 'comparar') && (
-              <div className="p-8 text-white">
-                <h1 className="text-3xl font-bold">
-                  {view === 'favoritos' ? 'Favoritos' : 'Comparar'}
-                </h1>
+          {selectedCoinId === null && view === 'favoritos' && (
+            <Favorites onSelectCoin={handleSelectCoin} />
+          )}
 
-                <p className="mt-3 text-slate-400">
-                  Funcionalidade em desenvolvimento.
-                </p>
-              </div>
-            )}
+          {selectedCoinId === null && view === 'comparar' && (
+            <div className="p-8 text-white">
+              <h1 className="text-3xl font-bold">Comparar</h1>
+
+              <p className="mt-3 text-slate-400">
+                Funcionalidade em desenvolvimento.
+              </p>
+            </div>
+          )}
 
           {selectedCoinId !== null && (
             <CoinDetail
@@ -160,5 +164,6 @@ export default function App() {
         </main>
       </div>
     </div>
+    </FavoritesProvider>
   )
 }

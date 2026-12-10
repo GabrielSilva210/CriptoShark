@@ -4,6 +4,8 @@ package br.com.criptodash.entity;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 
 
@@ -17,6 +19,7 @@ public class User {
     private String email;
     private String password;
     private Instant createdAt = Instant.now();
+    private List<String> favorites = new ArrayList<>();
 
     public User() {}
 
@@ -54,5 +57,13 @@ public class User {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public List<String> getFavorites() {
+        return favorites == null ? new ArrayList<>() : favorites;
+    }
+
+    public void setFavorites(List<String> favorites) {
+        this.favorites = favorites;
     }
 }

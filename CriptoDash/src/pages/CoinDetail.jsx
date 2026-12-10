@@ -4,6 +4,8 @@ import { useCoinDetails } from '../hooks/useCoinDetails'
 import { useCoinChart } from '../hooks/useCoinChart'
 import { useGlobalData } from '../hooks/useGlobalData'
 import { useCoinNews } from '../hooks/useCoinNews'
+import { useFavorites } from '../hooks/useFavorites'
+import { StarIcon } from '../components/icons'
 import {
   formatCurrency,
   formatCompactUsd,
@@ -229,6 +231,8 @@ function CoinDetail({ coinId, onBack }) {
   const [showAbout, setShowAbout] = useState(false)
 
   const { coin, loading, error } = useCoinDetails(coinId)
+  const { isFavorite, toggleFavorite } = useFavorites()
+  const isFav = isFavorite(coinId)
   const chart = useCoinChart(coinId, metric, days)
   const { data: globalData } = useGlobalData()
 
@@ -310,6 +314,15 @@ function CoinDetail({ coinId, onBack }) {
                   </p>
                 </div>
               </div>
+
+              <button
+                type="button"
+                aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+                onClick={() => toggleFavorite(coinId)}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-slate-400 transition-colors hover:text-amber-400"
+              >
+                <StarIcon className={`h-6 w-6 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
+              </button>
 
               <button
                 type="button"
