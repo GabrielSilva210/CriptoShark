@@ -1,18 +1,30 @@
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
 import Home from './pages/Home'
 import Coins from './pages/Coins'
 import CoinDetail from './pages/CoinDetail'
 import { useCryptoSearch } from './hooks/useCryptoSearch'
-import Login from './pages/Login'
-import { getCurrentUser, logout } from './services/auth'
 
 export default function App() {
   const { coins, loading, error, searched, search } = useCryptoSearch()
 
   const [selectedCoinId, setSelectedCoinId] = useState(null)
+  const [view, setView] = useState('dashboard')
+
+  function handleNavigate(id) {
+    if (id === 'dashboard' || id === 'criptomoedas') {
+      setSelectedCoinId(null)
+      setView(id)
+    }
+  }
+
+  function handleSearch(query) {
+    setView('dashboard')
+    setSelectedCoinId(null)
+    search(query)
+  }
 
   return (
     <div className="flex h-screen bg-[#0f1c2e]">
@@ -28,7 +40,7 @@ export default function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header onSearch={search} disabled={loading} />
+        <Header onSearch={handleSearch} disabled={loading} />
 
         <main className="flex-1 overflow-y-auto">
           <div hidden={selectedCoinId !== null || view !== 'dashboard'}>

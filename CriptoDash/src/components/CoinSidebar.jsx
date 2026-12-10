@@ -8,7 +8,6 @@ export default function CoinSidebar({ coins, selectedId, onSelect }) {
 
     return (
         <>
-            {/* Lista de moedas */}
             <ul className="-mr-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-2">
                 {coins.length === 0 && (
                     <li className="px-3 py-4 text-sm text-slate-400">
@@ -65,7 +64,6 @@ export default function CoinSidebar({ coins, selectedId, onSelect }) {
                 })}
             </ul>
 
-            {/* Card Mercado Global */}
             <div className="mt-4 flex-shrink-0 rounded-2xl border border-white/10 bg-white/5 p-4">
                 <p className="text-sm font-semibold text-white">Mercado Global</p>
 
