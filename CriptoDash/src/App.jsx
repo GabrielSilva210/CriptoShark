@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
@@ -10,7 +9,6 @@ import CoinDetail from './pages/CoinDetail'
 import Login from './pages/Login'
 
 import { useCryptoSearch } from './hooks/useCryptoSearch'
-import Login from './pages/Login'
 import { getCurrentUser, logout } from './services/auth'
 
 export default function App() {
@@ -28,9 +26,70 @@ export default function App() {
   const [view, setView] = useState('dashboard')
   const [selectedCoinId, setSelectedCoinId] = useState(null)
 
+  useEffect(() => {
+    let active = true
+
+    async function loadSession() {
+      try {
+        const currentUser = await getCurrentUser()
+        if (active) {
+          setUser(currentUser)
+        }
+      } finally {
+        if (active) {
+          setCheckingSession(false)
+        }
+      }
+    }
+
+    loadSession()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  function handleSelectCoin(coinId) {
+    setSelectedCoinId(coinId)
+  }
+
+  function handleGoHome() {
+    setSelectedCoinId(null)
+    setView('dashboard')
+  }
+
+  function handleNavigate(nextView) {
+    setSelectedCoinId(null)
+    setView(nextView)
+  }
+
+  function handleSearch(query) {
+    setSelectedCoinId(null)
+    setView('dashboard')
+    search(query)
+  }
+
+  async function handleLogout() {
+    await logout()
+    setUser(null)
+    setSelectedCoinId(null)
+    setView('dashboard')
+  }
+
+  if (checkingSession) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-[#0f1c2e] text-slate-300">
+        Verificando sessão...
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <Login onSuccess={(loggedUser) => setUser(loggedUser)} />
+  }
+
   return (
     <div className="flex h-screen bg-[#0f1c2e]">
-
       <Sidebar
         coins={coins}
         selectedCoinId={selectedCoinId}
@@ -40,14 +99,19 @@ export default function App() {
         currentView={view}
         onSearch={handleSearch}
         searching={loading}
+        user={user}
+        onLogout={handleLogout}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header onSearch={search} disabled={loading} />
+        <Header
+          onSearch={handleSearch}
+          disabled={loading}
+          user={user}
+          onLogout={handleLogout}
+        />
 
         <main className="flex-1 overflow-y-auto">
-
-          {/* Dashboard */}
           {selectedCoinId === null && view === 'dashboard' && (
             <Home
               coins={coins}
@@ -58,14 +122,10 @@ export default function App() {
             />
           )}
 
-          {/* Lista de criptomoedas */}
           {selectedCoinId === null && view === 'criptomoedas' && (
-            <Coins
-              onSelectCoin={handleSelectCoin}
-            />
+            <Coins onSelectCoin={handleSelectCoin} />
           )}
 
-          {/* Favoritos e comparação */}
           {selectedCoinId === null &&
             (view === 'favoritos' || view === 'comparar') && (
               <div className="p-8 text-white">
@@ -79,7 +139,6 @@ export default function App() {
               </div>
             )}
 
-          {/* Detalhes da criptomoeda */}
           {selectedCoinId !== null && (
             <CoinDetail
               key={selectedCoinId}
@@ -87,7 +146,6 @@ export default function App() {
               onBack={() => setSelectedCoinId(null)}
             />
           )}
-
         </main>
       </div>
     </div>
