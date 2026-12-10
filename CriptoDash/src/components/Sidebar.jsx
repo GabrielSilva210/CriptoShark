@@ -28,12 +28,10 @@ export default function Sidebar({
   onSearch,
   searching,
 }) {
-  // Modo "moeda": aparece sempre que uma moeda está aberta
   const coinMode = selectedCoinId !== null;
 
   return (
     <aside className="flex h-screen w-80 flex-shrink-0 flex-col bg-[#0b1623] px-4 py-6 text-slate-300">
-      {/* Logo (clicável: volta pro início) */}
       <button
         type="button"
         onClick={onGoHome}
@@ -63,7 +61,6 @@ export default function Sidebar({
         </>
       ) : (
         <>
-          {/* Menu */}
           <nav className="flex flex-col gap-1">
             {menuItems.map(({ id, label, icon: Icon }) => {
               const isActive = currentView === id;
@@ -85,7 +82,6 @@ export default function Sidebar({
             })}
           </nav>
 
-          {/* Card inferior */}
           <div className="mt-auto rounded-xl border border-white/10 bg-white/5 p-4 text-center">
             <BarChartIcon className="mx-auto mb-2 h-8 w-8 text-emerald-400" />
             <p className="mb-3 text-sm text-slate-300">

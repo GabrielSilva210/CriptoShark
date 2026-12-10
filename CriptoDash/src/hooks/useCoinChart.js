@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getCoinOhlc, getCoinMarketChart } from '../services/coingecko'
 
-// metric: 'price' (candles) | 'market_cap' | 'volume' (linhas)
 export function useCoinChart(id, metric, days) {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -19,7 +18,6 @@ export function useCoinChart(id, metric, days) {
     setLoading(true)
     setError(null)
 
-    // restante do código permanece igual
     const load =
       metric === 'price'
         ? getCoinOhlc(id, days)

@@ -11,7 +11,6 @@ export default function App() {
   const [selectedCoinId, setSelectedCoinId] = useState(null)
   const [view, setView] = useState('dashboard')
 
-  // só troca de tela para as que já existem
   function handleNavigate(id) {
     if (id === 'dashboard' || id === 'criptomoedas') {
       setSelectedCoinId(null)
@@ -19,7 +18,6 @@ export default function App() {
     }
   }
 
-  // buscar mostra os resultados no Home, então volta pro dashboard
   function handleSearch(query) {
     setView('dashboard')
     search(query)

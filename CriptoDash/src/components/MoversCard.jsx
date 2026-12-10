@@ -1,6 +1,5 @@
 import { formatBrl, formatPercent } from '../utils/format'
 
-// Preço de moedas muito baratas (ex: BONK) precisa de mais casas decimais
 function formatPrice(value) {
   if (value >= 1) return formatBrl(value)
   const digits = value >= 0.01 ? 4 : 8
