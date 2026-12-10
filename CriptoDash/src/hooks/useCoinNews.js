@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 
-// Cache simples em memória por moeda (evita refetch ao voltar pra mesma moeda)
 const cache = new Map()
 
 export function useCoinNews(name) {

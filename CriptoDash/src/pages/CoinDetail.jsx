@@ -253,7 +253,6 @@ function CoinDetail({ coinId, onBack }) {
 
         {coin && md && (
           <>
-            {/* Cabeçalho */}
             <header className="flex flex-wrap items-center justify-between gap-6">
               <div className="flex items-center gap-5">
                 <img
@@ -322,7 +321,6 @@ function CoinDetail({ coinId, onBack }) {
               </div>
             </header>
 
-            {/* Gráfico + lateral */}
             <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_320px]">
               <Card>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -384,7 +382,6 @@ function CoinDetail({ coinId, onBack }) {
               </div>
             </div>
 
-            {/* Rodapé */}
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <Card>
                 <h3 className="mb-2 font-semibold">Informações de Mercado</h3>
