@@ -109,7 +109,7 @@ function MarketOverview({ onSelectCoin }) {
           />
 
           <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/15 to-transparent p-6">
-            <p className="text-lg font-bold text-white">CriptoDash</p>
+            <p className="text-lg font-bold text-white">CriptoShark</p>
             <p className="mt-1 text-sm text-slate-300">
               Sua central de informações sobre criptomoedas.
             </p>
