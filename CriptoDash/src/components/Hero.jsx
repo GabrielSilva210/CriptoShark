@@ -113,8 +113,6 @@ const heroCss = `
   .spark { opacity: .7; }
 }
 `
-
-/* ---------- geometria gerada uma vez ---------- */
 const rnd = (i) => {
   const x = Math.sin(i * 127.1) * 43758.5453
   return x - Math.floor(x)
@@ -125,14 +123,12 @@ const pt = (r, deg) => {
 }
 const f = (n) => n.toFixed(2)
 
-// ranhuras finas no aro
 const RIDGES = Array.from({ length: 144 }, (_, i) => {
   const [x1, y1] = pt(138, i * 2.5)
   const [x2, y2] = pt(147, i * 2.5)
   return `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`
 }).join('')
 
-// trilhas de circuito: arcos concêntricos com degraus e nós nas pontas
 const R0 = 54
 const R1 = 128
 const STEP = 2.7
@@ -178,14 +174,12 @@ const CIRCUIT = (() => {
   return { d, nodes }
 })()
 
-// paredes da moeda
 const SEGS = Array.from({ length: 72 }, (_, i) => {
   const a = i * 5
   const light = 56 + 16 * Math.cos(((a + 45) * Math.PI) / 180) + (i % 2 ? 6 : -6)
   return { a, bg: `hsl(215 14% ${light.toFixed(1)}%)` }
 })
 
-/* defs compartilhados pelas duas faces */
 function CoinDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
@@ -241,17 +235,14 @@ function BtcLayer({ stroke, opacity = 1, w = 24, filter, transform }) {
 function CoinFace({ flip = false }) {
   return (
     <svg viewBox="-150 -150 300 300" aria-hidden="true">
-      {/* aro com ranhuras */}
       <circle r="150" fill="url(#coin-rim)" />
       <circle r="150" fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" />
       <path d={RIDGES} stroke="#0f172a" strokeOpacity="0.2" strokeWidth="1" />
 
-      {/* face */}
       <circle r="134" fill="url(#coin-face)" />
       <circle r="134" fill="none" stroke="#0f172a" strokeOpacity="0.2" strokeWidth="2" />
       <circle r="131" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.2" />
 
-      {/* trilhas de circuito gravadas */}
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d={CIRCUIT.d} stroke="#ffffff" strokeOpacity="0.9" strokeWidth="0.8" transform="translate(-0.7 -0.7)" />
         <path d={CIRCUIT.d} stroke="#0f172a" strokeOpacity="0.55" strokeWidth="0.8" />
@@ -260,7 +251,6 @@ function CoinFace({ flip = false }) {
         ))}
       </g>
 
-      {/* ₿ grosso, com bisel */}
       <g transform={`rotate(${flip ? -12 : 12}) scale(1.02) translate(-13 -1)`}>
         <BtcLayer stroke="#0f172a" opacity={0.6} w={30} filter="url(#emboss-blur)" transform="translate(5 7)" />
         <BtcLayer stroke="#475569" opacity={0.55} w={33} />
