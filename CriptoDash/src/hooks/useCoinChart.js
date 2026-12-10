@@ -9,9 +9,17 @@ export function useCoinChart(id, metric, days) {
 
   useEffect(() => {
     let ignore = false
+
+    if (!id || !metric || !days) {
+      setData(null)
+      setLoading(false)
+      return
+    }
+
     setLoading(true)
     setError(null)
 
+    // restante do código permanece igual
     const load =
       metric === 'price'
         ? getCoinOhlc(id, days)

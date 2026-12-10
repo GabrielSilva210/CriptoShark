@@ -1,5 +1,4 @@
 // Sidebar.jsx
-import { useState } from "react";
 import CoinSidebar from "./CoinSidebar";
 import SearchBar from "./SearchBar";
 import {
@@ -16,8 +15,7 @@ const menuItems = [
   { id: "dashboard", label: "Dashboard", icon: HomeIcon },
   { id: "criptomoedas", label: "Criptomoedas", icon: DatabaseIcon },
   { id: "favoritos", label: "Favoritos", icon: StarIcon },
-  { id: "comparar", label: "Comparar", icon: ScaleIcon },
-  { id: "sobre", label: "Sobre", icon: InfoIcon },
+  { id: "comparar", label: "Comparar", icon: ScaleIcon }
 ];
 
 export default function Sidebar({
@@ -25,11 +23,11 @@ export default function Sidebar({
   selectedCoinId,
   onSelectCoin,
   onGoHome,
+  onNavigate,
+  currentView,
   onSearch,
   searching,
 }) {
-  const [active, setActive] = useState("dashboard");
-
   // Modo "moeda": aparece sempre que uma moeda está aberta
   const coinMode = selectedCoinId !== null;
 
@@ -68,11 +66,11 @@ export default function Sidebar({
           {/* Menu */}
           <nav className="flex flex-col gap-1">
             {menuItems.map(({ id, label, icon: Icon }) => {
-              const isActive = active === id;
+              const isActive = currentView === id;
               return (
                 <button
                   key={id}
-                  onClick={() => setActive(id)}
+                  onClick={() => onNavigate(id)}
                   className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${isActive
                       ? "bg-emerald-500/15 text-white border-l-4 border-emerald-400"
                       : "text-slate-400 hover:bg-white/5 hover:text-white border-l-4 border-transparent"

@@ -27,8 +27,8 @@ export default function CoinSidebar({ coins, selectedId, onSelect }) {
                                 type="button"
                                 onClick={() => onSelect(coin.id)}
                                 className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-3 py-3 text-left transition-colors ${isActive
-                                        ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 shadow-[0_0_14px_rgba(16,185,129,0.25)]'
-                                        : 'border-transparent hover:bg-white/5'
+                                    ? 'border-emerald-500 bg-gradient-to-r from-emerald-500/20 to-emerald-500/5 shadow-[0_0_14px_rgba(16,185,129,0.25)]'
+                                    : 'border-transparent hover:bg-white/5'
                                     }`}
                             >
                                 <img
@@ -76,8 +76,8 @@ export default function CoinSidebar({ coins, selectedId, onSelect }) {
                     {globalData && (
                         <span
                             className={`text-sm ${globalData.market_cap_change_percentage_24h_usd >= 0
-                                    ? 'text-emerald-400'
-                                    : 'text-red-400'
+                                ? 'text-emerald-400'
+                                : 'text-red-400'
                                 }`}
                         >
                             {globalData.market_cap_change_percentage_24h_usd >= 0 ? '▲' : '▼'}{' '}

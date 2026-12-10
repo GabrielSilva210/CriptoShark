@@ -1,11 +1,5 @@
-// api/news.js  (Vercel Serverless Function)
-// Lê feeds RSS de sites de cripto, junta, ordena por data e devolve JSON.
-// Roda no servidor porque o navegador bloqueia RSS de outros domínios (CORS).
-
-// Só estas URLs podem ser buscadas (evita que alguém use a função como proxy aberto).
 const SOURCES = [
   { name: 'Webitcoin', url: 'https://www.webitcoin.com.br/feed/rss/' },
-  // Feed confirmado, mas em inglês. Descomente se quiser misturar:
   // { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss/tag/bitcoin' },
 ]
 
@@ -98,7 +92,6 @@ export default async function handler(req, res) {
     return res.status(502).json({ error: 'Nenhuma fonte respondeu', items: [] })
   }
 
-  // Cache na CDN por 10 min: 1 busca serve todos os visitantes.
   res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=3600')
   res.status(200).json({ updatedAt: new Date().toISOString(), items })
 }
