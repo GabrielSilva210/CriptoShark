@@ -368,7 +368,7 @@ function Hero() {
             Bem-vindo ao
           </p>
           <h1 className="text-4xl font-extrabold leading-none tracking-tight text-white sm:text-6xl">
-            Cripto<span className="text-emerald-500">Dash</span>
+            Cripto<span className="text-emerald-500">Shark</span>
           </h1>
           <p className="mt-3 max-w-sm text-sm text-slate-300 sm:text-base">
             Acompanhe as principais criptomoedas e fique por dentro de tudo o
