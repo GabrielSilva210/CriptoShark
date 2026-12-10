@@ -35,6 +35,8 @@ export default function App() {
         if (active) {
           setUser(currentUser)
         }
+      } catch (err) {
+        console.error('Erro ao verificar sessão:', err)
       } finally {
         if (active) {
           setCheckingSession(false)
@@ -69,6 +71,10 @@ export default function App() {
     search(query)
   }
 
+  function handleAuthSuccess(loggedUser) {
+    setUser(loggedUser)
+  }
+
   async function handleLogout() {
     await logout()
     setUser(null)
@@ -85,7 +91,12 @@ export default function App() {
   }
 
   if (!user) {
-    return <Login onSuccess={(loggedUser) => setUser(loggedUser)} />
+    return (
+      <Login
+        onLogin={handleAuthSuccess}
+        onSuccess={handleAuthSuccess}
+      />
+    )
   }
 
   return (
