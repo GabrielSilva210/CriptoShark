@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
@@ -8,6 +9,7 @@ import { useCryptoSearch } from './hooks/useCryptoSearch'
 
 export default function App() {
   const { coins, loading, error, searched, search } = useCryptoSearch()
+
   const [selectedCoinId, setSelectedCoinId] = useState(null)
   const [view, setView] = useState('dashboard')
 
@@ -20,6 +22,7 @@ export default function App() {
 
   function handleSearch(query) {
     setView('dashboard')
+    setSelectedCoinId(null)
     search(query)
   }
 
