@@ -22,6 +22,29 @@ export default function App() {
     search
   } = useCryptoSearch()
 
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1023px)').matches)
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1023px)')
+    const update = () => { setCompact(media.matches); setMenuOpen(false) }
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', close)
+    document.getElementById('mobile-menu-close')?.focus()
+    return () => {
+      window.removeEventListener('keydown', close)
+      document.getElementById('mobile-menu-trigger')?.focus()
+    }
+  }, [menuOpen])
+
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
 
@@ -39,7 +62,6 @@ export default function App() {
     try {
       localStorage.setItem('criptoshark-theme', next)
     } catch {
-      // sem armazenamento: o tema vale só nesta sessão
     }
   }
 
@@ -72,20 +94,24 @@ export default function App() {
   }, [])
 
   function handleSelectCoin(coinId) {
+    setMenuOpen(false)
     setSelectedCoinId(coinId)
   }
 
   function handleGoHome() {
+    setMenuOpen(false)
     setSelectedCoinId(null)
     setView('dashboard')
   }
 
   function handleNavigate(nextView) {
+    setMenuOpen(false)
     setSelectedCoinId(null)
     setView(nextView)
   }
 
   function handleSearch(query) {
+    setMenuOpen(false)
     setSelectedCoinId(null)
     setView('dashboard')
     search(query)
@@ -121,8 +147,16 @@ export default function App() {
 
   return (
     <FavoritesProvider key={user.email}>
-    <div className={`flex h-screen bg-(--app-bg) ${theme === 'light' ? 'theme-light' : ''}`}>
+    <div className={`flex h-screen max-lg:h-dvh bg-(--app-bg) ${theme === 'light' ? 'theme-light' : ''}`}>
+      {compact && menuOpen && (
+        <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setMenuOpen(false)} aria-hidden="true" />
+      )}
+      <div id="mobile-navigation" inert={compact && !menuOpen ? true : undefined}
+        role={compact ? 'dialog' : undefined} aria-modal={compact && menuOpen ? true : undefined}
+        aria-label={compact ? 'Menu de navegação' : undefined}
+        className={`lg:contents max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:w-[min(320px,85vw)] max-lg:transition-transform max-lg:motion-reduce:transition-none ${menuOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full max-lg:invisible'}`}>
       <Sidebar
+        onCloseMenu={() => setMenuOpen(false)}
         coins={coins}
         selectedCoinId={selectedCoinId}
         onSelectCoin={handleSelectCoin}
@@ -134,9 +168,12 @@ export default function App() {
         user={user}
         onLogout={handleLogout}
       />
+      </div>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div inert={compact && menuOpen ? true : undefined} className="flex min-w-0 flex-1 flex-col">
         <Header
+          onOpenMenu={() => setMenuOpen(true)}
+          menuOpen={menuOpen}
           onSearch={handleSearch}
           disabled={loading}
           user={user}
@@ -145,7 +182,7 @@ export default function App() {
           onToggleTheme={handleToggleTheme}
         />
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto max-lg:min-h-0 max-lg:overflow-x-hidden">
           {selectedCoinId === null && view === 'dashboard' && (
             <Home
               coins={coins}
@@ -165,7 +202,7 @@ export default function App() {
           )}
 
           {selectedCoinId === null && view === 'comparar' && (
-            <div className="p-8 text-white">
+            <div className="p-8 max-lg:p-4 text-white">
               <h1 className="text-3xl font-bold">Comparar</h1>
 
               <p className="mt-3 text-slate-400">
@@ -186,4 +223,4 @@ export default function App() {
     </div>
     </FavoritesProvider>
   )
-}
+}

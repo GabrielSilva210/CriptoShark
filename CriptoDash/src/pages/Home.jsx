@@ -6,7 +6,7 @@ function Home({ coins, loading, error, searched, onSelectCoin }) {
   return (
     <div className="min-h-full bg-(--app-bg) text-white">
       <Hero />
-      <div className="mx-auto max-w-5xl px-6 py-8">
+      <div className="mx-auto max-w-5xl px-6 py-8 max-lg:px-4 max-lg:py-5">
         <section>
           {loading && (
             <p className="text-slate-400">Buscando...</p>
@@ -32,11 +32,11 @@ function Home({ coins, loading, error, searched, onSelectCoin }) {
 
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 pb-10">
+      <div className="mx-auto max-w-7xl px-6 pb-10 max-lg:px-4">
         <MarketOverview onSelectCoin={onSelectCoin} />
       </div>
     </div>
   )
 }
 
-export default Home
+export default Home

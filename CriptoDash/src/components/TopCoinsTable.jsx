@@ -29,8 +29,8 @@ function TopCoinsTable({ coins, loading, onSelect }) {
   const rows = coins.slice(0, showAll ? 20 : 5)
 
   return (
-    <div id="principais-criptomoedas" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-      <div className="flex items-center justify-between">
+    <div id="principais-criptomoedas" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 max-lg:p-3">
+      <div className="flex items-center justify-between max-lg:flex-wrap max-lg:gap-2">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
           <ListIcon className="h-5 w-5 text-blue-400" />
           Principais Criptomoedas
@@ -44,6 +44,7 @@ function TopCoinsTable({ coins, loading, onSelect }) {
         </button>
       </div>
 
+      <p className="mt-2 text-xs text-slate-400 lg:hidden">Deslize para ver todas as colunas.</p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">
           <thead>

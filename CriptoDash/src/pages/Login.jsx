@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { login, register, getCurrentUser } from '../services/auth'
 import { SharkFinIcon } from '../components/icons'
 
-/* ---------- Ícones ---------- */
 const iconProps = {
   width: 20,
   height: 20,
@@ -42,7 +41,6 @@ const ScaleIcon = () => (
   <svg {...iconProps}><path d="M12 4v16M6 20h12" /><path d="M5 8h14" /><path d="m5 8-3 7a3.5 3.5 0 0 0 6 0L5 8ZM19 8l-3 7a3.5 3.5 0 0 0 6 0l-3-7Z" /></svg>
 )
 
-/* ---------- Campo com ícone ---------- */
 function Field({ icon, trailing, ...inputProps }) {
   return (
     <label className="group relative block">
@@ -60,17 +58,12 @@ function Field({ icon, trailing, ...inputProps }) {
   )
 }
 
-/* ---------- Painel decorativo (lado esquerdo) ---------- */
 const features = [
   { icon: <PulseIcon />, title: 'Mercado em tempo real', text: 'Preços, variações e volume das principais moedas.' },
   { icon: <ScaleIcon />, title: 'Compare criptomoedas', text: 'Gráficos e indicadores lado a lado, num só lugar.' },
   { icon: <ShieldIcon />, title: 'Acesso seguro', text: 'Senha criptografada e sessão protegida.' },
 ]
 
-
-/* ---------- Mar animado com barbatana ---------- */
-// onda senoidal periódica (período 400) cobrindo 1600 de largura,
-// assim a camada pode deslizar 50% e emendar sem corte
 function wave(y, a) {
   let d = `M0 ${y} Q100 ${y - a} 200 ${y}`
   for (let x = 400; x <= 1600; x += 200) d += ` T${x} ${y}`
@@ -133,7 +126,6 @@ function Sea() {
 
       <WaveLayer {...back} />
 
-      {/* barbatana: nada da esquerda para a direita, balançando; a base fica escondida pela onda da frente */}
       <div className="sea-fin-track" style={{ bottom: SEA_H - mid.y - 12 }}>
         <div className="sea-fin-bob">
           <svg width="84" height="92" viewBox="-2 -2 66 74" overflow="visible">
@@ -172,7 +164,6 @@ function BrandPanel() {
 
       <Sea />
 
-      {/* logo */}
       <div className="relative flex items-center gap-3">
         <SharkFinIcon className="h-9 w-9 text-blue-500" />
         <span className="text-2xl font-bold tracking-tight text-white">
@@ -217,7 +208,6 @@ function BrandPanel() {
   )
 }
 
-/* ---------- Tela ---------- */
 export default function Login({ onLogin }) {
   const [mode, setMode] = useState('login') // 'login' | 'register'
   const [name, setName] = useState('')
@@ -258,7 +248,6 @@ export default function Login({ onLogin }) {
       } else {
         await login({ email, password })
 
-        // Confirma que o cookie de sessão foi criado e já traz o nome do usuário
         const user = await getCurrentUser()
         if (!user) {
           throw new Error('Login feito, mas a sessão não foi criada. Verifique CORS/cookies.')
@@ -275,17 +264,14 @@ export default function Login({ onLogin }) {
 
   return (
     <div className="relative flex min-h-screen overflow-hidden bg-[#060b15]">
-      {/* brilhos de fundo */}
       <div className="auth-orb pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-blue-600/20 blur-[130px]" />
       <div className="auth-orb-slow pointer-events-none absolute -bottom-52 right-[-120px] h-[520px] w-[520px] rounded-full bg-sky-500/10 blur-[130px]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(15,28,46,0.9),transparent_60%)]" />
 
       <BrandPanel />
 
-      {/* painel do formulário */}
       <div className="relative flex w-full items-center justify-center px-5 py-10 lg:w-[540px] lg:flex-shrink-0 lg:border-l lg:border-white/5 lg:bg-[#080e1a]/60 lg:backdrop-blur-xl">
         <div className="auth-rise w-full max-w-[420px]">
-          {/* logo no mobile */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <SharkFinIcon className="h-8 w-8 text-blue-500" />
             <span className="text-xl font-bold text-white">

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* ---------- Tema ---------- */
 :root {
   --app-bg: #0a1120;
   --app-bg-2: #0c1729;
@@ -8,8 +7,6 @@
   --app-card: #0e1828;
 }
 
-/* Modo claro: inverte a escala neutra. "white" vira o tom de texto escuro,
-   então text-white, bordas white/10 e fundos white/5 se ajustam sozinhos. */
 .theme-light {
   color-scheme: light;
   --app-bg: #f3f6fb;
@@ -32,25 +29,20 @@
   --color-amber-400: #f59e0b;
 }
 
-/* cards brancos sobre o fundo claro */
 .theme-light .bg-white\/\[0\.03\],
 .theme-light .bg-white\/\[0\.04\] {
   background-color: #ffffff;
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
-/* texto de botões cheios continua branco */
 .theme-light .bg-blue-500.text-white { color: #ffffff; }
 
-/* hero no claro: traço mais escuro e sem brilho, que no branco fica borrado */
 .theme-light .hero-art [filter] { filter: none; }
 .theme-light .hero-art [stroke="#3b82f6"] { stroke: #2563eb; }
 
-/* grade e rótulos dos gráficos */
 .theme-light svg [stroke="#ffffff"] { stroke: #0f172a; }
 .theme-light svg [fill="#94a3b8"] { fill: #64748b; }
 
-/* ---------- Animações da tela de login ---------- */
 @keyframes auth-float {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(30px, -40px, 0) scale(1.08); }
@@ -65,7 +57,6 @@
 .auth-orb-slow { animation: auth-float 20s ease-in-out infinite reverse; }
 .auth-rise { animation: auth-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* ---------- Mar e barbatana do login ---------- */
 @keyframes sea-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes fin-swim { from { left: -90px; } to { left: 100%; } }
 @keyframes fin-bob {

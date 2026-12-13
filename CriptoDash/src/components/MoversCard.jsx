@@ -13,7 +13,7 @@ function formatPrice(value) {
 
 function MoversCard({ title, icon, coins, onSelect }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 max-lg:p-3">
       <h3 className="flex items-center gap-2 text-base font-semibold text-white">
         {icon}
         {title}
@@ -31,13 +31,13 @@ function MoversCard({ title, icon, coins, onSelect }) {
                 className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-white/5"
               >
                 <img src={coin.image} alt="" className="h-8 w-8 flex-shrink-0 rounded-full" />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 max-lg:min-w-0 max-lg:break-words">
                   <p className="truncate text-sm font-semibold text-white">{coin.name}</p>
                   <p className="text-xs uppercase text-slate-400">{coin.symbol}</p>
                 </div>
                 <span className="text-sm text-slate-200">{formatPrice(coin.current_price)}</span>
                 <span
-                  className={`w-20 text-right text-sm font-semibold ${
+                  className={`w-20 max-lg:w-auto max-lg:shrink-0 text-right text-sm font-semibold ${
                     positive ? 'text-emerald-400' : 'text-red-400'
                   }`}
                 >

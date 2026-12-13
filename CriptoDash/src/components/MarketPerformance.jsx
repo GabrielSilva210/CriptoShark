@@ -80,7 +80,7 @@ function MarketPerformance({ trend, currentValue, loading }) {
   const shown = hover ?? data.length - 1
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 max-lg:p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
           <TrendingUpIcon className="h-5 w-5 text-blue-400" />
@@ -108,8 +108,8 @@ function MarketPerformance({ trend, currentValue, loading }) {
         </div>
       </div>
 
-      <div className="mt-3 flex items-baseline gap-3">
-        <span className="text-4xl font-bold text-white">
+      <div className="mt-3 flex items-baseline gap-3 max-lg:flex-wrap">
+        <span className="text-4xl font-bold max-lg:text-2xl text-white">
           {formatCompactCurrency(data[shown])}
         </span>
         <span className={`text-sm font-semibold ${positive ? 'text-emerald-400' : 'text-red-400'}`}>

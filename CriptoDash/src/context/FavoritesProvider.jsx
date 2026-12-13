@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { addFavorite, getFavorites, removeFavorite } from '../services/favorites'
 import { FavoritesContext } from './favoritesContext'
 
-// Deve ficar dentro da área logada. Use key={user.email} no Provider para
-// recarregar do zero quando trocar de usuário.
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState([])
   const [loading, setLoading] = useState(true)
@@ -32,7 +30,6 @@ export function FavoritesProvider({ children }) {
     async (coinId) => {
       const wasFavorite = favorites.includes(coinId)
 
-      // atualização otimista: a estrela muda na hora
       setFavorites((prev) =>
         wasFavorite ? prev.filter((id) => id !== coinId) : [...prev, coinId],
       )
@@ -42,9 +39,8 @@ export function FavoritesProvider({ children }) {
         const saved = wasFavorite
           ? await removeFavorite(coinId)
           : await addFavorite(coinId)
-        setFavorites(saved) // fonte da verdade: o que o servidor guardou
+        setFavorites(saved) 
       } catch (err) {
-        // desfaz se o servidor recusar
         setFavorites((prev) =>
           wasFavorite
             ? prev.includes(coinId) ? prev : [...prev, coinId]

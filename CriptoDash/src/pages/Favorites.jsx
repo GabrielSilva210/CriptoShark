@@ -39,8 +39,8 @@ export default function Favorites({ onSelectCoin }) {
   const coins = favorites.map((id) => markets[id]).filter(Boolean)
 
   return (
-    <div className="p-8">
-      <h1 className="mb-6 text-3xl font-bold text-white">Favoritos</h1>
+    <div className="p-8 max-lg:p-4">
+      <h1 className="mb-6 text-3xl font-bold max-lg:text-2xl text-white">Favoritos</h1>
 
       {(loadingFavorites || loadingMarkets) && coins.length === 0 && (
         <p className="text-slate-400">Carregando...</p>
@@ -49,7 +49,7 @@ export default function Favorites({ onSelectCoin }) {
       {marketsError && <p className="mb-4 text-red-400">{marketsError}</p>}
 
       {!loadingFavorites && favorites.length === 0 && (
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-8 text-center">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-8 max-lg:p-4 text-center">
           <StarIcon className="mx-auto mb-3 h-8 w-8 text-slate-500" />
           <p className="text-slate-300">Você ainda não tem favoritos.</p>
           <p className="mt-1 text-sm text-slate-500">
@@ -64,15 +64,15 @@ export default function Favorites({ onSelectCoin }) {
           return (
             <div
               key={coin.id}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-(--app-card) p-4 transition hover:border-blue-400/50 hover:bg-white/5"
+              className="flex items-center gap-4 max-lg:gap-2 rounded-xl border border-white/10 bg-(--app-card) p-4 transition hover:border-blue-400/50 hover:bg-white/5"
             >
               <button
                 type="button"
                 onClick={() => onSelectCoin(coin.id)}
-                className="flex flex-1 cursor-pointer items-center gap-4 text-left"
+                className="flex flex-1 cursor-pointer items-center gap-4 max-lg:gap-2 text-left"
               >
-                <img src={coin.image} alt="" className="h-10 w-10" />
-                <div className="flex-1">
+                <img src={coin.image} alt="" className="h-10 w-10 max-lg:shrink-0" />
+                <div className="flex-1 max-lg:min-w-0 max-lg:break-words">
                   <p className="font-semibold text-white">{coin.name}</p>
                   <p className="text-xs uppercase text-slate-400">{coin.symbol}</p>
                 </div>
