@@ -1,4 +1,3 @@
-// Sidebar.jsx
 import CoinSidebar from "./CoinSidebar";
 import SearchBar from "./SearchBar";
 import {
@@ -19,6 +18,7 @@ const menuItems = [
 ];
 
 export default function Sidebar({
+  onCloseMenu,
   coins,
   selectedCoinId,
   onSelectCoin,
@@ -31,7 +31,10 @@ export default function Sidebar({
   const coinMode = selectedCoinId !== null;
 
   return (
-    <aside className="flex h-screen w-80 flex-shrink-0 flex-col border-r border-white/[0.06] bg-(--app-panel) px-4 py-6 text-slate-300">
+    <aside className="flex h-screen w-80 max-lg:h-dvh max-lg:w-full max-lg:overflow-y-auto flex-shrink-0 flex-col border-r border-white/[0.06] bg-(--app-panel) px-4 py-6 text-slate-300">
+      <button id="mobile-menu-close" type="button" onClick={onCloseMenu} aria-label="Fechar menu" className="mb-3 self-end rounded-lg border border-white/10 p-3 lg:hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
       <button
         type="button"
         onClick={onGoHome}
@@ -95,4 +98,4 @@ export default function Sidebar({
       )}
     </aside>
   );
-}
+}

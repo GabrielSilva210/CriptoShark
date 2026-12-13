@@ -33,7 +33,7 @@ function MarketOverview({ onSelectCoin }) {
 
   return (
     <section>
-      <h2 className="text-3xl font-bold tracking-tight text-white">
+      <h2 className="text-3xl font-bold max-lg:text-2xl tracking-tight text-white">
         Visão geral do mercado
       </h2>
       <p className="mt-1 text-sm text-slate-400">
@@ -45,7 +45,7 @@ function MarketOverview({ onSelectCoin }) {
         <p className="mt-4 text-red-500">{error || errorCoins}</p>
       )}
 
-      <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 max-lg:p-3 xl:grid-cols-2">
         <StatCard
           label="Capitalização de Mercado"
           value={data && formatCompactCurrency(data.total_market_cap.brl)}
@@ -84,8 +84,8 @@ function MarketOverview({ onSelectCoin }) {
         />
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-5">
+      <div className="mt-5 grid grid-cols-1 gap-5 max-lg:p-3 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-5 max-lg:p-3">
           <MarketPerformance
             trend={marketCapTrend}
             currentValue={data?.total_market_cap.brl}
@@ -94,7 +94,7 @@ function MarketOverview({ onSelectCoin }) {
           <TopCoinsTable coins={coins} loading={loadingCoins} onSelect={onSelectCoin} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5 max-lg:p-3">
           <MoversCard
             title="Maiores Altas"
             icon={<TrendingUpIcon className="h-4 w-4 text-emerald-400" />}
@@ -108,7 +108,7 @@ function MarketOverview({ onSelectCoin }) {
             onSelect={onSelectCoin}
           />
 
-          <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/15 to-transparent p-6">
+          <div className="rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/15 to-transparent p-6 max-lg:p-4">
             <p className="text-lg font-bold text-white">CriptoShark</p>
             <p className="mt-1 text-sm text-slate-300">
               Sua central de informações sobre criptomoedas.
@@ -131,4 +131,4 @@ function MarketOverview({ onSelectCoin }) {
   )
 }
 
-export default MarketOverview
+export default MarketOverview

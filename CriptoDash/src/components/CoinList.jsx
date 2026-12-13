@@ -10,7 +10,7 @@ function CoinList({ coins, onSelect }) {
           >
             <img src={coin.thumb} alt="" className="h-8 w-8 rounded-full" />
 
-            <div className="flex-1">
+            <div className="flex-1 max-lg:min-w-0 max-lg:break-words">
               <p className="font-semibold text-white">{coin.name}</p>
               <p className="text-sm uppercase text-slate-400">{coin.symbol}</p>
             </div>
@@ -27,4 +27,4 @@ function CoinList({ coins, onSelect }) {
   )
 }
 
-export default CoinList
+export default CoinList

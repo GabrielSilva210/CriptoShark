@@ -1,4 +1,3 @@
-// icons.jsx
 function Icon({ children, className = "h-5 w-5" }) {
   return (
     <svg
@@ -15,8 +14,6 @@ function Icon({ children, className = "h-5 w-5" }) {
     </svg>
   );
 }
-
-/* ---------- Ícones que você já tinha (convertidos) ---------- */
 
 export const SearchIcon = (props) => (
   <Icon {...props}>
@@ -50,7 +47,6 @@ export const CubeIcon = (props) => (
   </Icon>
 );
 
-/* ---------- Ícones novos da sidebar ---------- */
 
 export const HomeIcon = (props) => (
   <Icon {...props}>

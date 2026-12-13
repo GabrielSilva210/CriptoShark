@@ -32,7 +32,7 @@ const RANGES = [
 function Card({ className = '', children }) {
   return (
     <div
-      className={`rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${className}`}
+      className={`rounded-2xl border border-white/10 bg-white/[0.03] p-5 max-lg:p-3 ${className}`}
     >
       {children}
     </div>
@@ -41,7 +41,7 @@ function Card({ className = '', children }) {
 
 function Row({ label, value, valueClass = '' }) {
   return (
-    <div className="flex items-center justify-between border-b border-white/5 py-2 text-sm last:border-0">
+    <div className="flex items-center justify-between max-lg:gap-2 max-lg:break-words border-b border-white/5 py-2 text-sm last:border-0">
       <span className="text-slate-400">{label}</span>
       <span className={`font-semibold ${valueClass}`}>{value}</span>
     </div>
@@ -131,7 +131,7 @@ function AboutModal({ coin, description, onClose }) {
       onClick={onClose}
     >
       <div
-        className="max-h-[80vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-(--app-bg) p-6"
+        className="max-h-[80vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-(--app-bg) p-6 max-lg:p-4"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -197,7 +197,7 @@ function Dominance({ data }) {
       <p className="text-xs text-slate-500">
         Dominância no mercado global
       </p>
-      <div className="mt-4 flex items-center gap-6">
+      <div className="mt-4 flex items-center gap-6 max-lg:flex-wrap max-lg:gap-3">
         <div
           className="h-28 w-28 shrink-0 rounded-full"
           style={{
@@ -208,7 +208,7 @@ function Dominance({ data }) {
         />
         <ul className="flex-1 space-y-2 text-sm">
           {slices.map((s) => (
-            <li key={s.label} className="flex items-center justify-between">
+            <li key={s.label} className="flex items-center justify-between max-lg:flex-wrap max-lg:gap-2">
               <span className="flex items-center gap-2 text-slate-300">
                 <span
                   className="h-2.5 w-2.5 rounded-full"
@@ -243,7 +243,7 @@ function CoinDetail({ coinId, onBack }) {
 
   return (
     <div className="min-h-screen bg-(--app-bg) text-white">
-      <main className="mx-auto max-w-6xl px-6 py-6">
+      <main className="mx-auto max-w-6xl px-6 py-6 max-lg:px-4 max-lg:py-4">
         <button
           type="button"
           onClick={onBack}
@@ -257,15 +257,15 @@ function CoinDetail({ coinId, onBack }) {
 
         {coin && md && (
           <>
-            <header className="flex flex-wrap items-center justify-between gap-6">
-              <div className="flex items-center gap-5">
+            <header className="flex flex-wrap items-center justify-between gap-6 max-lg:p-4">
+              <div className="flex items-center gap-5 max-lg:flex-wrap max-lg:gap-3">
                 <img
                   src={coin.image?.large}
                   alt=""
                   className="h-16 w-16 rounded-full"
                 />
                 <div>
-                  <h1 className="text-3xl font-bold">{coin.name}</h1>
+                  <h1 className="text-3xl font-bold max-lg:text-2xl">{coin.name}</h1>
                   <p className="mt-1 flex items-center gap-2 text-slate-400">
                     <span className="uppercase">{coin.symbol}</span>
                     {coin.market_cap_rank && (
@@ -275,8 +275,8 @@ function CoinDetail({ coinId, onBack }) {
                     )}
                   </p>
                 </div>
-                <div className="ml-4">
-                  <p className="text-3xl font-bold">
+                <div className="ml-4 max-lg:ml-0 max-lg:w-full">
+                  <p className="text-3xl font-bold max-lg:text-2xl">
                     {formatCurrency(md.current_price?.usd)}
                   </p>
                   <p
@@ -290,8 +290,8 @@ function CoinDetail({ coinId, onBack }) {
                 </div>
               </div>
 
-              <div className="flex items-stretch gap-3">
-              <div className="flex gap-8 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-4">
+              <div className="flex items-stretch gap-3 max-lg:w-full max-lg:flex-wrap">
+              <div className="flex gap-8 max-lg:w-full max-lg:flex-wrap max-lg:gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-4 max-lg:px-3">
                 <div>
                   <p className="text-sm text-slate-400">Market Cap</p>
                   <p className="text-lg font-semibold">
@@ -319,7 +319,7 @@ function CoinDetail({ coinId, onBack }) {
                 type="button"
                 aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
                 onClick={() => toggleFavorite(coinId)}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 text-slate-400 transition-colors hover:text-amber-400"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 max-lg:min-h-11 text-slate-400 transition-colors hover:text-amber-400"
               >
                 <StarIcon className={`h-6 w-6 ${isFav ? 'fill-amber-400 text-amber-400' : ''}`} />
               </button>
@@ -327,7 +327,7 @@ function CoinDetail({ coinId, onBack }) {
               <button
                 type="button"
                 onClick={() => setShowAbout(true)}
-                className="rounded-2xl border border-blue-500 px-5 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-500/10"
+                className="rounded-2xl border border-blue-500 px-5 max-lg:min-h-11 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-500/10"
               >
                 Saiba mais
               </button>
@@ -337,7 +337,7 @@ function CoinDetail({ coinId, onBack }) {
             <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_320px]">
               <Card>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 max-lg:flex-wrap">
                     {METRICS.map((m) => (
                       <Pill
                         key={m.key}
@@ -348,7 +348,7 @@ function CoinDetail({ coinId, onBack }) {
                       </Pill>
                     ))}
                   </div>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 max-lg:flex-wrap">
                     {RANGES.map((r) => (
                       <Pill
                         key={r.label}
@@ -438,4 +438,4 @@ function CoinDetail({ coinId, onBack }) {
   )
 }
 
-export default CoinDetail
+export default CoinDetail

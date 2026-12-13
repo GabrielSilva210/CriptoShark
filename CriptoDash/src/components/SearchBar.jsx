@@ -32,11 +32,11 @@ function SearchBar({
           disabled={disabled}
           value={valor}
           onChange={(event) => setValor(event.target.value)}
-          className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-400"
+          className="min-w-0 flex-1 bg-transparent text-sm max-lg:text-base text-white outline-none placeholder:text-slate-400"
         />
       </div>
     </form>
   )
 }
 
-export default SearchBar
+export default SearchBar

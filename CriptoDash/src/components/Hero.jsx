@@ -23,35 +23,31 @@ const heroCss = `
 }
 `
 
-/* Contorno do tubarão, nadando para a direita, de cauda a cauda */
 const SHARK =
-  'M372 132 C400 120 425 108 458 102 ' + // dorso até a base traseira da barbatana
-  'C462 84 460 62 452 40 ' + // borda de trás da barbatana dorsal
-  'C478 56 498 78 512 96 ' + // borda da frente da barbatana
-  'C548 94 582 102 606 118 ' + // dorso até o focinho
-  'C611 122 610 127 603 130 ' + // focinho
-  'C592 136 578 140 560 142 ' + // queixo
-  'C546 150 530 156 516 158 ' + // barriga até a nadadeira peitoral
-  'C506 172 494 186 476 198 ' + // nadadeira peitoral (frente)
-  'C482 182 484 168 482 158 ' + // nadadeira peitoral (trás)
-  'C458 158 432 155 410 150 ' + // barriga
-  'C404 158 398 164 390 168 ' + // nadadeira pélvica
+  'M372 132 C400 120 425 108 458 102 ' + 
+  'C462 84 460 62 452 40 ' + 
+  'C478 56 498 78 512 96 ' + 
+  'C548 94 582 102 606 118 ' +
+  'C611 122 610 127 603 130 ' + 
+  'C592 136 578 140 560 142 ' + 
+  'C546 150 530 156 516 158 ' + 
+  'C506 172 494 186 476 198 ' + 
+  'C482 182 484 168 482 158 ' + 
+  'C458 158 432 155 410 150 ' +
+  'C404 158 398 164 390 168 ' + 
   'C391 160 390 154 386 148 ' +
-  'L372 144 ' + // pedúnculo da cauda
-  'C358 156 346 170 332 186 ' + // lobo inferior da cauda
+  'L372 144 ' + 
+  'C358 156 346 170 332 186 ' + 
   'C336 170 342 152 350 138 ' +
-  'C338 118 328 96 318 76 ' + // lobo superior da cauda
+  'C338 118 328 96 318 76 ' + 
   'C338 96 356 116 372 132 Z'
 
 const MOUTH = 'M600 132 C588 134 574 134 562 132'
 const GILLS = ['M548 112 C545 120 545 128 548 136', 'M540 114 C537 121 537 129 540 137', 'M532 116 C529 123 529 130 532 138']
 const LATERAL = 'M540 124 C500 126 450 132 392 140'
 
-/* linha de preço que passa por trás do tubarão e sai acima do focinho */
 const PRICE_IN = 'M60 228 L92 206 L108 214 L136 186 L150 196 L178 162 L196 170 L222 140 L246 152 L276 128 L300 136 L330 112'
-/* mar fixo: ondas paradas, período de 120.
-   Começam bem à esquerda do viewBox (x negativo): como o SVG ocupa a largura
-   toda do hero e a arte fica alinhada à direita, essa parte aparece até a borda esquerda. */
+
 const SEA_START = -3000
 function wave(y, a) {
   let d = `M${SEA_START} ${y} Q${SEA_START + 30} ${y - a} ${SEA_START + 60} ${y}`
@@ -100,14 +96,12 @@ function HeroArt() {
 
       <rect width="660" height="240" fill="url(#shark-glow)" />
 
-      {/* água atrás do tubarão */}
       <path d={`${SEA_BACK} V240 H${SEA_START} Z`} fill="url(#sea-tint)" />
       <path d={SEA_BACK} className="hero-wave" fill="none" stroke="#3b82f6" strokeOpacity="0.35" strokeWidth="1.5" />
 
       <g fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" filter="url(#shark-neon)">
         <path className="shark-draw" pathLength="1" d={PRICE_IN} strokeOpacity="0.85" />
 
-        {/* o corpo é preenchido com a cor do fundo para esconder a linha que passa por trás */}
         <path d={SHARK} fill="url(#shark-body)" stroke="none" />
         <path className="shark-draw" pathLength="1" d={SHARK} />
 
@@ -123,7 +117,6 @@ function HeroArt() {
         <path className="shark-draw shark-draw-late" pathLength="1" d={PRICE_OUT} />
       </g>
 
-      {/* água na frente: cobre a parte de baixo do tubarão e o começo da linha */}
       <path d={`${SEA_FRONT} V240 H${SEA_START} Z`} fill="url(#sea-front)" />
       <path d={`${SEA_FRONT} V240 H${SEA_START} Z`} fill="url(#sea-tint)" />
       <path d={SEA_FRONT} className="hero-wave" fill="none" stroke="#3b82f6" strokeOpacity="0.75" strokeWidth="2" strokeLinecap="round" filter="url(#shark-neon)" />
@@ -139,7 +132,6 @@ function Hero() {
       <section className="relative isolate h-52 overflow-hidden border-b border-white/[0.06] bg-gradient-to-br from-(--app-bg) to-(--app-bg-2) sm:h-64">
         <HeroArt />
 
-        {/* véu para manter o texto legível sobre a arte */}
         <div
           className="absolute inset-0 bg-gradient-to-r from-(--app-bg) via-(--app-bg)/85 to-transparent sm:via-(--app-bg)/50"
           style={{
@@ -148,7 +140,7 @@ function Hero() {
           }}
         />
 
-        <div className="hero-text-in relative flex h-full flex-col justify-center px-8 pb-16">
+        <div className="hero-text-in relative flex h-full flex-col justify-center px-8 pb-16 max-lg:px-4 max-lg:pb-8">
           <p className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Bem-vindo ao
           </p>
