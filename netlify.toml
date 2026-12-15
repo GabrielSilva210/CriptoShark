@@ -1,4 +1,29 @@
+
 [build]
   base = "CriptoDash"
   command = "npm run build"
   publish = "dist"
+
+[[redirects]]
+  from = "/api/auth/*"
+  to = "https://criptoshark-backend.onrender.com/api/auth/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/cg/*"
+  to = "https://criptoshark-backend.onrender.com/api/cg/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/favorites"
+  to = "https://criptoshark-backend.onrender.com/api/favorites"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/favorites/*"
+  to = "https://criptoshark-backend.onrender.com/api/favorites/:splat"
+  status = 200
+  force = true
