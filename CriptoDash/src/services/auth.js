@@ -1,16 +1,17 @@
-const API_URL = 'http://localhost:8080/api/auth'
+
+const API_URL = '/api/auth'
 
 async function request(path, options = {}) {
   let response
 
   try {
     response = await fetch(`${API_URL}${path}`, {
-      credentials: 'include', // envia/recebe o cookie de sessão (JSESSIONID)
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       ...options,
     })
   } catch {
-    throw new Error('Não foi possível conectar ao servidor. O back-end está rodando?')
+    throw new Error('Não foi possível conectar ao servidor.')
   }
 
   const data = await response.json().catch(() => ({}))
@@ -42,7 +43,6 @@ export function logout() {
   return request('/logout', { method: 'POST' })
 }
 
-// Retorna { email } se a sessão é válida, ou null se não estiver logado
 export async function getCurrentUser() {
   try {
     return await request('/me')

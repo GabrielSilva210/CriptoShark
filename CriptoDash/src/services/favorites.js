@@ -1,11 +1,11 @@
-const API_URL = 'http://localhost:8080/api/favorites'
+const API_URL = '/api/favorites'
 
 async function request(path = '', options = {}) {
   let response
 
   try {
     response = await fetch(`${API_URL}${path}`, {
-      credentials: 'include', // envia o cookie de sessão (JSESSIONID)
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       ...options,
     })
@@ -29,9 +29,13 @@ export function getFavorites() {
 }
 
 export function addFavorite(coinId) {
-  return request(`/${encodeURIComponent(coinId)}`, { method: 'PUT' })
+  return request(`/${encodeURIComponent(coinId)}`, {
+    method: 'PUT',
+  })
 }
 
 export function removeFavorite(coinId) {
-  return request(`/${encodeURIComponent(coinId)}`, { method: 'DELETE' })
+  return request(`/${encodeURIComponent(coinId)}`, {
+    method: 'DELETE',
+  })
 }
