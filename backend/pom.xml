@@ -12,19 +12,19 @@
         <relativePath/>
     </parent>
 
-    <groupId>br.com.criptodash</groupId>
-    <artifactId>criptodash-backend</artifactId>
+    <groupId>br.com.criptoshark</groupId>
+    <artifactId>criptoshark-backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
-    <name>criptodash-backend</name>
-    <description>Backend do CriptoDash</description>
+    <name>criptoshark-backend</name>
+    <description>Backend do CriptoShark</description>
 
     <properties>
         <java.version>17</java.version>
     </properties>
 
     <dependencies>
-        
+
         <!-- Spring Data MongoDB -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
